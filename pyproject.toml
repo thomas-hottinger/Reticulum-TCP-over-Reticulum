@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rntcp"
+dynamic = ["version"]
+description = "Tunnel TCP connections over the Reticulum network stack"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{ name = "Thomas Hottinger" }]
+requires-python = ">=3.11"
+dependencies = ["rns>=1.6.2"]
+keywords = ["reticulum", "tunnel", "tcp", "ssh", "lora"]
+
+[project.urls]
+Repository = "https://git.t71.ch/tom/TCP-Over-Reticulum"
+
+[project.scripts]
+rntcp = "rntcp.cli:main"
+
+[tool.setuptools]
+packages = ["rntcp"]
+
+[tool.setuptools.dynamic]
+version = { attr = "rntcp.__version__" }

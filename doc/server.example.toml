@@ -1,0 +1,75 @@
+# Beispiel für die Server-Konfiguration von rntcp.
+#
+# Kopieren nach:
+#   Linux/Termux:  ~/.config/rntcp/server.toml
+#   Windows:       %APPDATA%\rntcp\server.toml
+#
+# Änderungen wirken nach wenigen Sekunden ohne Neustart.
+# Unbekannte Einträge (Tippfehler) gelten als Fehler.
+
+
+# ---------------------------------------------------------------- Zugriff
+
+# "list" = nur die IDs unter 'clients' (Vorgabe)
+# "all"  = jeder, der den Destination-Hash des Servers kennt
+access = "list"
+
+# Identitäts-Hashes der Clients; jeder Client zeigt seinen mit "rntcp id".
+# Die Werte hier sind Platzhalter und müssen ersetzt werden.
+clients = [
+  "00000000000000000000000000000001",   # Laptop
+  "00000000000000000000000000000002",   # Handy
+]
+
+
+# ---------------------------------------------------------------- Betrieb
+# Alle Werte sind freiwillig; angegeben ist die Vorgabe.
+
+announce_interval = 21600        # Sekunden zwischen Announces, 0 = keine
+max_connections = 32             # gleichzeitige Verbindungen insgesamt
+max_connections_per_client = 8   # je ausgewiesenem Client
+connect_timeout = 10             # Sekunden für die Verbindung zum Ziel
+
+
+# ---------------------------------------------------------------- Ziele
+# Nur was hier steht, kann geöffnet werden. Alle [[target]]-Blöcke müssen
+# NACH den Einstellungen oben stehen.
+#
+# Zugriff: Server UND Ziel müssen den Client zulassen. 'clients' an einem Ziel
+# schränkt also ein, erweitert aber nie die Liste oben.
+
+# Einzelziel mit Kurzname: "rntcp pipe heim:ssh"
+[[target]]
+name = "ssh"
+address = "localhost:22"
+
+# Weitere Beispiele: bei Bedarf die Kommentarzeichen entfernen.
+
+# Ohne Kurzname: "rntcp pipe heim:t71.ch:3022"
+# [[target]]
+# address = "t71.ch:3022"
+
+# Nur für den Laptop
+# [[target]]
+# name = "router"
+# address = "192.168.1.1:80"
+# clients = ["00000000000000000000000000000001"]
+
+# IPv6 in eckigen Klammern
+# [[target]]
+# name = "v6"
+# address = "[2001:db8::1]:22"
+
+# IP-Netz (IPv4 oder IPv6): jede Adresse darin, Port 22. Bereiche haben keinen Namen.
+# [[target]]
+# address = "192.168.1.0/24:22"
+
+# [[target]]
+# address = "[2001:db8::/64]:22"
+
+# Portbereich
+# [[target]]
+# address = "192.168.1.10:8000-8100"
+
+# Vorsicht: Netze, die 127.0.0.1 oder ::1 einschliessen, können die Beschränkung
+# eines Einzelziels wie "localhost:22" umgehen. Der Server warnt dann beim Laden.

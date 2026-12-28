@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.venv/
+
+# niemals Schlüssel oder eigene Konfiguration einchecken
+*identity*
+server.toml
+client.toml
+.env
