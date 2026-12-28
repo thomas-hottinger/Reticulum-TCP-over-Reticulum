@@ -1,6 +1,6 @@
 # TCPOverReticulum – Spezifikation
 
-**Stand:** 2026-12-28 · **Status:** freigegeben am 2026-12-28, umgesetzt in Version 0.1.0 (Nachträge in Abschnitt 14) · **Basis:** Reticulum (`rns`) 1.6.2
+**Stand:** 2026-12-28 · **Status:** freigegeben am 2026-12-28, umgesetzt in Version 0.1.0rc1 (Nachträge in Abschnitt 14) · **Basis:** Reticulum (`rns`) 1.6.2
 
 Abschnitt 13 nennt die Entscheidungen, Abschnitt 14 die Änderungen während der Umsetzung.
 
@@ -167,7 +167,7 @@ name = "ssh"                 # optional
 address = "localhost:22"
 
 [[target]]
-address = "t71.ch:3022"
+address = "example.org:3022"
 
 [[target]]
 name = "router"

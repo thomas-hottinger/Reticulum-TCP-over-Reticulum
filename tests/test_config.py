@@ -13,7 +13,7 @@ def server(targets, **top):
 
 class AddressTests(unittest.TestCase):
     def test_normalisation(self):
-        self.assertEqual(addresses.parse_address("T71.CH.:3022"), ("t71.ch", 3022))
+        self.assertEqual(addresses.parse_address("EXAMPLE.ORG.:3022"), ("example.org", 3022))
         self.assertEqual(addresses.parse_address("[2001:DB8:0::1]:22"), ("2001:db8::1", 22))
         self.assertEqual(addresses.parse_address("[::ffff:192.168.1.1]:80"), ("192.168.1.1", 80))
 

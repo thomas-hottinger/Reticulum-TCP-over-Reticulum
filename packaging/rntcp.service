@@ -1,9 +1,11 @@
 # Benutzerdienst: nach ~/.config/systemd/user/ kopieren, siehe README.md
+# User service: copy to ~/.config/systemd/user/, see README.md
 [Unit]
-Description=rntcp Server (TCP über Reticulum)
+Description=rntcp Server (TCP über Reticulum / TCP over Reticulum)
 
 [Service]
 # Pfad bei pipx-Installation; sonst anpassen
+# Path for a pipx installation; adjust otherwise
 ExecStart=%h/.local/bin/rntcp serve
 Restart=on-failure
 RestartSec=10

@@ -1,3 +1,7 @@
+**[Deutsch](#deutsch)** · **[English](#english)**
+
+<a id="deutsch"></a>
+
 # Neue Reticulum-Version einbinden
 
 Reticulum ist jung und ändert sich. Damit ein Update überschaubar bleibt, greift
@@ -50,3 +54,58 @@ automatisch benutzt.
   Nachrichten ändern.
 - App-Name und Aspekt (`rntcp.tunnel`) bestimmen den Destination-Hash. Nicht
   ändern, sonst müssen alle Clients neu eingerichtet werden.
+
+---
+
+<a id="english"></a>
+
+# Adopting a new Reticulum version
+
+Reticulum is young and changes. To keep updates manageable, **only
+`rntcp/rns_adapter.py`** accesses `rns`. The rest of the program only knows
+`FrameLink`, `Listener`, `connect()` and a few helper functions.
+
+Last checked: **rns 1.6.2** (2026-12-28). `pyproject.toml` only sets a lower
+bound (`rns>=1.6.2`), so new installations pick up a new version automatically.
+
+## Procedure
+
+1. **Check the license.** Compare the new version's `LICENSE` with the text in
+   `NOTICE.md`. If it changed, first decide whether the version may be used.
+2. **Read the changes:** changelog and releases at
+   <https://github.com/markqvist/Reticulum>, especially on Link, Channel,
+   Destination, Identity and logging.
+3. **Test in a separate environment:**
+   ```sh
+   python -m venv /tmp/rns-new && . /tmp/rns-new/bin/activate
+   pip install -e . "rns==X.Y.Z"
+   python -m unittest -v
+   ```
+4. **Test against the old version:** server with the new and client with the old
+   version and the other way round (the automated tests do not do this).
+5. **Adapt:** only `rns_adapter.py`. Then update `TESTED_RNS_VERSION` and the
+   statements here, in `README.md`, `NOTICE.md` and `doc/Spec.md`.
+
+## Interfaces used
+
+| Interface | Used for | Assumption that must hold |
+|---|---|---|
+| `Reticulum(configdir, loglevel, logdest)` | startup | `logdest` may be a function |
+| `RNS.logdest`, `logcall`, `LOG_CALLBACK` | log to stderr | otherwise the log corrupts pipe mode |
+| `RNS.exit`, `Reticulum.get_instance` | shutdown | `exit` ends the process hard, flush first |
+| `Identity()`, `from_file`, `to_file`, `recall` | keys | the file format stays readable |
+| `Destination(..)`, `set_link_established_callback`, `announce` | server | the callback runs before data arrives, or the data is resent |
+| `Transport.has_path`, `request_path` | path discovery | |
+| `Link(..)`, `identify`, `get_remote_identity`, `teardown`, `status`, `ACTIVE`, `rtt`, `establishment_timeout` | connection | `identify` is not acknowledged |
+| `link.get_channel()`, `register_message_type`, `add_message_handler` | receiving | ordered, no duplicates; the callback holds a lock |
+| `is_ready_to_send`, `send`, `mdu`, `ChannelException`, `CEType.ME_LINK_NOT_READY` | sending | `send` does not block |
+| `MessageBase` with `MSGTYPE < 0xf000` | frames | rntcp uses `0x5254` |
+| `RNS.vendor.umsgpack` | serialization | **internal, most likely to be affected by changes**; the `msgpack` package would be a replacement |
+
+## Compatibility
+
+- The rntcp protocol has its own version number (`protocol.VERSION`). It is
+  independent of the Reticulum version and is only raised when the messages
+  change.
+- App name and aspect (`rntcp.tunnel`) determine the destination hash. Do not
+  change them, or all clients have to be set up again.

@@ -1,4 +1,8 @@
-# Lizenzen verwendeter Software / Third-party notices
+**[Deutsch](#deutsch)** · **[English](#english)** · **[Reticulum License](#reticulum-license-text)**
+
+<a id="deutsch"></a>
+
+# Lizenzen verwendeter Software
 
 rntcp selbst steht unter der MIT-Lizenz (siehe `LICENSE`). Dieses Repository
 enthält **keinen** Code der unten genannten Projekte; sie werden bei der
@@ -17,11 +21,42 @@ Installation separat bezogen und behalten ihre eigenen Lizenzen.
 
 Stand: geprüft am 2026-12-28 mit rns 1.6.2.
 
-## Reticulum License
+**Zur Reticulum License:** Sie ist **keine von der Open Source Initiative
+anerkannte Lizenz**. Der Quellcode ist offen, die Nutzung aber eingeschränkt. Wer
+rntcp betreibt, benutzt Reticulum und muss diese Bedingungen einhalten.
 
-Die Reticulum License ist **keine von der Open Source Initiative anerkannte
-Lizenz**: Der Quellcode ist offen, die Nutzung aber eingeschränkt. Wer rntcp
-betreibt, benutzt Reticulum und muss diese Bedingungen einhalten.
+---
+
+<a id="english"></a>
+
+# Third-party software licenses
+
+rntcp itself is released under the MIT License (see `LICENSE`). This repository
+contains **no** code from the projects listed below; they are obtained separately
+during installation and keep their own licenses.
+
+| Component | Purpose | License |
+|---|---|---|
+| [Reticulum (`rns`)](https://github.com/markqvist/Reticulum) | network stack | Reticulum License (text below) |
+| u-msgpack-python (included in `rns`) | serialization | MIT |
+| [cryptography](https://github.com/pyca/cryptography) (via `rns`) | cryptography | Apache-2.0 or BSD-3-Clause |
+| [pyserial](https://github.com/pyserial/pyserial) (via `rns`) | serial ports | BSD-3-Clause |
+| [cffi](https://github.com/python-cffi/cffi) (via cryptography) | C interface | MIT-0 |
+| [pycparser](https://github.com/eliben/pycparser) (via cffi) | C parser | BSD-3-Clause |
+| Python and standard library | runtime | PSF License |
+| setuptools (build only) | packaging | MIT |
+
+Checked on 2026-12-28 with rns 1.6.2.
+
+**About the Reticulum License:** it is **not a license approved by the Open
+Source Initiative**. The source code is open, but its use is restricted. Whoever
+runs rntcp is using Reticulum and must comply with these terms.
+
+---
+
+<a id="reticulum-license-text"></a>
+
+## Reticulum License (Originaltext / original text)
 
 ```
 Reticulum License

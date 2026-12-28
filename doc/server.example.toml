@@ -6,61 +6,99 @@
 #
 # Änderungen wirken nach wenigen Sekunden ohne Neustart.
 # Unbekannte Einträge (Tippfehler) gelten als Fehler.
+#
+# Example server configuration for rntcp.
+#
+# Copy to:
+#   Linux/Termux:  ~/.config/rntcp/server.toml
+#   Windows:       %APPDATA%\rntcp\server.toml
+#
+# Changes take effect within a few seconds without a restart.
+# Unknown entries (typos) count as errors.
 
 
-# ---------------------------------------------------------------- Zugriff
+# ------------------------------------------------------- Zugriff / Access
 
 # "list" = nur die IDs unter 'clients' (Vorgabe)
 # "all"  = jeder, der den Destination-Hash des Servers kennt
+#
+# "list" = only the IDs listed under 'clients' (default)
+# "all"  = anyone who knows the server's destination hash
 access = "list"
 
 # Identitäts-Hashes der Clients; jeder Client zeigt seinen mit "rntcp id".
 # Die Werte hier sind Platzhalter und müssen ersetzt werden.
+#
+# Identity hashes of the clients; each client shows its own with "rntcp id".
+# The values here are placeholders and must be replaced.
 clients = [
   "00000000000000000000000000000001",   # Laptop
-  "00000000000000000000000000000002",   # Handy
+  "00000000000000000000000000000002",   # Handy / phone
 ]
 
 
-# ---------------------------------------------------------------- Betrieb
+# ---------------------------------------------------- Betrieb / Operation
 # Alle Werte sind freiwillig; angegeben ist die Vorgabe.
+#
+# All values are optional; the default is shown.
 
-announce_interval = 21600        # Sekunden zwischen Announces, 0 = keine
-max_connections = 32             # gleichzeitige Verbindungen insgesamt
-max_connections_per_client = 8   # je ausgewiesenem Client
-connect_timeout = 10             # Sekunden für die Verbindung zum Ziel
+# Sekunden zwischen Announces, 0 = keine
+# seconds between announces, 0 = none
+announce_interval = 21600
+
+# gleichzeitige Verbindungen insgesamt
+# simultaneous connections in total
+max_connections = 32
+
+# je ausgewiesenem Client
+# per identified client
+max_connections_per_client = 8
+
+# Sekunden für die Verbindung zum Ziel
+# seconds for connecting to the target
+connect_timeout = 10
 
 
-# ---------------------------------------------------------------- Ziele
+# ---------------------------------------------------------- Ziele / Targets
 # Nur was hier steht, kann geöffnet werden. Alle [[target]]-Blöcke müssen
 # NACH den Einstellungen oben stehen.
-#
 # Zugriff: Server UND Ziel müssen den Client zulassen. 'clients' an einem Ziel
 # schränkt also ein, erweitert aber nie die Liste oben.
+#
+# Only what is listed here can be opened. All [[target]] blocks must come
+# AFTER the settings above.
+# Access: the server AND the target must allow the client. 'clients' on a target
+# therefore restricts, but never extends, the list above.
 
 # Einzelziel mit Kurzname: "rntcp pipe heim:ssh"
+# Single target with a short name: "rntcp pipe home:ssh"
 [[target]]
 name = "ssh"
 address = "localhost:22"
 
 # Weitere Beispiele: bei Bedarf die Kommentarzeichen entfernen.
+# More examples: remove the comment characters as needed.
 
-# Ohne Kurzname: "rntcp pipe heim:t71.ch:3022"
+# Ohne Kurzname: "rntcp pipe heim:example.org:3022"
+# Without a short name: "rntcp pipe home:example.org:3022"
 # [[target]]
-# address = "t71.ch:3022"
+# address = "example.org:3022"
 
 # Nur für den Laptop
+# Laptop only
 # [[target]]
 # name = "router"
 # address = "192.168.1.1:80"
 # clients = ["00000000000000000000000000000001"]
 
 # IPv6 in eckigen Klammern
+# IPv6 in square brackets
 # [[target]]
 # name = "v6"
 # address = "[2001:db8::1]:22"
 
 # IP-Netz (IPv4 oder IPv6): jede Adresse darin, Port 22. Bereiche haben keinen Namen.
+# IP network (IPv4 or IPv6): any address in it, port 22. Ranges have no name.
 # [[target]]
 # address = "192.168.1.0/24:22"
 
@@ -68,8 +106,12 @@ address = "localhost:22"
 # address = "[2001:db8::/64]:22"
 
 # Portbereich
+# Port range
 # [[target]]
 # address = "192.168.1.10:8000-8100"
 
 # Vorsicht: Netze, die 127.0.0.1 oder ::1 einschliessen, können die Beschränkung
 # eines Einzelziels wie "localhost:22" umgehen. Der Server warnt dann beim Laden.
+#
+# Caution: networks that include 127.0.0.1 or ::1 can bypass the restriction of a
+# single target such as "localhost:22". The server warns about this when loading.
